@@ -1,0 +1,371 @@
+
+/* ==============================
+   CONFIGURACIÓN GENERAL
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --azul: #2457a6;
+    --azul-oscuro: #173b73;
+    --fondo: #f3f6fb;
+    --texto: #263445;
+    --gris: #667085;
+    --borde: #dce3ed;
+    --blanco: #ffffff;
+    --rojo: #b3261e;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    line-height: 1.6;
+}
+
+/* ==============================
+   CABECERA
+================================ */
+
+.cabecera {
+    background: linear-gradient(120deg, #173b73, #3474c8);
+    color: white;
+    padding: 30px 20px;
+}
+
+.cabecera-contenido {
+    max-width: 850px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.logo {
+    width: 55px;
+    height: 55px;
+    border-radius: 14px;
+    background: white;
+    color: var(--azul);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.subtitulo {
+    font-size: 11px;
+    letter-spacing: 2px;
+    opacity: 0.8;
+}
+
+.cabecera h1 {
+    font-size: 27px;
+}
+
+/* ==============================
+   CONTENEDOR
+================================ */
+
+.contenedor {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.introduccion {
+    margin-bottom: 25px;
+}
+
+.etiqueta {
+    display: inline-block;
+    background: #e1ebfa;
+    color: var(--azul);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.introduccion h2 {
+    margin: 15px 0 10px;
+    font-size: 26px;
+}
+
+.introduccion p {
+    color: var(--gris);
+    margin-bottom: 10px;
+}
+
+.obligatorios span,
+label span,
+legend span {
+    color: var(--rojo);
+    font-weight: bold;
+}
+
+/* ==============================
+   FORMULARIO
+================================ */
+
+form {
+    background: var(--blanco);
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+}
+
+.seccion-formulario {
+    margin-bottom: 35px;
+}
+
+.seccion-formulario h2 {
+    font-size: 19px;
+    color: var(--azul-oscuro);
+    border-bottom: 1px solid var(--borde);
+    padding-bottom: 12px;
+    margin-bottom: 25px;
+}
+
+.campo {
+    margin-bottom: 23px;
+}
+
+.campo label,
+legend {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--texto);
+    background: white;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 3px solid #9dc4ff;
+    border-color: var(--azul);
+}
+
+.campo small {
+    display: block;
+    color: var(--gris);
+    margin-top: 6px;
+    font-size: 12px;
+}
+
+/* ==============================
+   RADIOS
+================================ */
+
+.grupo-opciones {
+    border: none;
+    margin-bottom: 25px;
+}
+
+.opciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.opcion {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    background: #fafcff;
+}
+
+.opcion label {
+    cursor: pointer;
+    margin: 0;
+}
+
+input[type="radio"] {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--azul);
+    cursor: pointer;
+}
+
+input[type="radio"]:focus-visible {
+    outline: 3px solid #9dc4ff;
+    outline-offset: 3px;
+}
+
+/* ==============================
+   BOTONES
+================================ */
+
+.acciones {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+button {
+    padding: 14px 22px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.boton-enviar {
+    background: var(--azul);
+    color: white;
+    flex: 1;
+}
+
+.boton-enviar:hover {
+    background: var(--azul-oscuro);
+    transform: translateY(-2px);
+}
+
+.boton-limpiar {
+    background: #edf1f7;
+    color: var(--texto);
+}
+
+.boton-limpiar:hover {
+    background: #dce3ed;
+}
+
+button:focus-visible {
+    outline: 3px solid #f0a000;
+    outline-offset: 4px;
+}
+
+/* ==============================
+   MENSAJES DEL JAVASCRIPT
+================================ */
+
+[hidden] {
+    display: none !important;
+}
+
+.error {
+    color: #b3261e;
+    font-size: 0.9rem;
+    margin: 0.25rem 0 0;
+}
+
+[aria-invalid="true"] {
+    border: 2px solid #b3261e;
+}
+
+.contador {
+    color: #555;
+    font-size: 0.85rem;
+    margin: 0.25rem 0 0;
+}
+
+.resumen-errores {
+    border: 2px solid #b3261e;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    background: #fff5f4;
+}
+
+.resumen-errores h2 {
+    font-size: 1.1rem;
+    margin: 0 0 0.5rem;
+}
+
+.confirmacion {
+    background: #e7f4ea;
+    border: 2px solid #1e7a3a;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 20px;
+    color: #155c2c;
+}
+
+/* ==============================
+   PIE DE PÁGINA
+================================ */
+
+.pie {
+    text-align: center;
+    color: var(--gris);
+    font-size: 12px;
+    margin-top: 35px;
+    padding-bottom: 25px;
+}
+
+/* ==============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 600px) {
+
+    .cabecera {
+        padding: 22px 15px;
+    }
+
+    .cabecera h1 {
+        font-size: 21px;
+    }
+
+    .contenedor {
+        margin: 25px auto;
+        padding: 0 12px;
+    }
+
+    .introduccion h2 {
+        font-size: 22px;
+    }
+
+    form {
+        padding: 22px 17px;
+    }
+
+    .opciones {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .opcion {
+        width: 100%;
+    }
+
+    .acciones {
+        flex-direction: column;
+    }
+
+    .acciones button {
+        width: 100%;
+    }
+}

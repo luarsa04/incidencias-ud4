@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Formulario del centro educativo para registrar incidencias y averías.">
+
+    <title>Registro de incidencias | Centro educativo</title>
+
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/formulario.js" defer></script>
+</head>
+
+<body>
+
+    <header class="cabecera">
+        <div class="cabecera-contenido">
+            <div class="logo">DI</div>
+            <div>
+                <p class="subtitulo">CENTRO EDUCATIVO</p>
+                <h1>Registro de incidencias</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="introduccion">
+            <span class="etiqueta">SERVICIO DE SOPORTE</span>
+            <h2>¿Has encontrado algún problema?</h2>
+            <p>
+                Utiliza este formulario para comunicar averías o problemas
+                relacionados con los equipos y las instalaciones del centro.
+                El equipo técnico revisará la incidencia.
+            </p>
+            <p class="obligatorios">
+                <span aria-hidden="true">*</span> Campos obligatorios.
+            </p>
+        </section>
+
+        <form id="form-incidencia" novalidate>
+
+            <div class="seccion-formulario">
+
+                <h2>01. Datos personales</h2>
+
+                <div class="campo">
+                    <label for="nombre">Nombre y apellidos <span>*</span></label>
+                    <input
+                        type="text"
+                        id="nombre"
+                        name="nombre"
+                        placeholder="Ej. Alex García López"
+                        autocomplete="off"
+                        required>
+                </div>
+
+                <div class="campo">
+                    <label for="email">Correo electrónico <span>*</span></label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Ej. alumno@centro.es"
+                        autocomplete="off"
+                        required>
+                </div>
+
+            </div>
+
+            <div class="seccion-formulario">
+
+                <h2>02. Información de la incidencia</h2>
+
+                <div class="campo">
+                    <label for="ubicacion">Ubicación (aula o espacio) <span>*</span></label>
+
+                    <select id="ubicacion" name="ubicacion" required>
+                        <option value="">Elige un aula o espacio…</option>
+                        <option value="Aula 2.14">Aula 2.14</option>
+                        <option value="Aula 2.15">Aula 2.15</option>
+                        <option value="Aula de informática">Aula de informática</option>
+                        <option value="Biblioteca">Biblioteca</option>
+                        <option value="Secretaría">Secretaría</option>
+                        <option value="Sala de profesores">Sala de profesores</option>
+                        <option value="Pasillos">Pasillos</option>
+                        <option value="Otros espacios">Otros espacios</option>
+                    </select>
+                </div>
+
+                <fieldset class="grupo-opciones">
+                    <legend>Tipo de incidencia <span>*</span></legend>
+
+                    <div class="opciones">
+                        <div class="opcion">
+                            <input type="radio" id="tipo-hardware"
+                                name="tipo" value="hardware" required>
+                            <label for="tipo-hardware">Hardware</label>
+                        </div>
+
+                        <div class="opcion">
+                            <input type="radio" id="tipo-software"
+                                name="tipo" value="software">
+                            <label for="tipo-software">Software</label>
+                        </div>
+
+                        <div class="opcion">
+                            <input type="radio" id="tipo-red"
+                                name="tipo" value="red">
+                            <label for="tipo-red">Red</label>
+                        </div>
+
+                        <div class="opcion">
+                            <input type="radio" id="tipo-mobiliario"
+                                name="tipo" value="mobiliario">
+                            <label for="tipo-mobiliario">Mobiliario</label>
+                        </div>
+
+                        <div class="opcion">
+                            <input type="radio" id="tipo-otro"
+                                name="tipo" value="otro">
+                            <label for="tipo-otro">Otro</label>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="campo">
+                    <label for="inventario">N.º de inventario del equipo</label>
+                    <input
+                        type="text"
+                        id="inventario"
+                        name="inventario"
+                        placeholder="Ej. EQ-2024-007">
+                    <small>Campo opcional.</small>
+                </div>
+
+                <fieldset class="grupo-opciones">
+                    <legend>Prioridad <span>*</span></legend>
+
+                    <div class="opciones">
+                        <div class="opcion">
+                            <input type="radio" id="prio-baja"
+                                name="prioridad" value="baja" required>
+                            <label for="prio-baja">Baja</label>
+                        </div>
+
+                        <div class="opcion">
+                            <input type="radio" id="prio-media"
+                                name="prioridad" value="media">
+                            <label for="prio-media">Media</label>
+                        </div>
+
+                        <div class="opcion">
+                            <input type="radio" id="prio-alta"
+                                name="prioridad" value="alta">
+                            <label for="prio-alta">Alta</label>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="campo">
+                    <label for="fecha">Fecha en que se detectó <span>*</span></label>
+                    <input
+                        type="date"
+                        id="fecha"
+                        name="fecha"
+                        required>
+                </div>
+
+                <div class="campo">
+                    <label for="descripcion">Descripción de la incidencia <span>*</span></label>
+                    <textarea
+                        id="descripcion"
+                        name="descripcion"
+                        rows="5"
+                        minlength="20"
+                        placeholder="Explica qué ha ocurrido, qué equipo está afectado y cuándo has detectado el problema..."
+                        required></textarea>
+                    <small>Describe el problema con un mínimo de 20 caracteres.</small>
+                </div>
+
+            </div>
+
+            <div class="acciones">
+                <button type="submit" class="boton-enviar">
+                    Enviar incidencia
+                    <span aria-hidden="true">→</span>
+                </button>
+
+                <button type="reset" class="boton-limpiar">
+                    Limpiar formulario
+                </button>
+            </div>
+
+        </form>
+
+        <footer class="pie">
+            <p>Servicio de soporte técnico · Centro educativo</p>
+            <p>Formulario de registro de incidencias UD4</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>
