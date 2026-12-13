@@ -1,0 +1,241 @@
+:root {
+  --gadget-bg: #ffffff;
+  --gadget-surface: #f4f6f8;
+  --gadget-text: #111827;
+  --gadget-border: #1f2937;
+  --gadget-accent: #0f4c81;
+  --gadget-accent-contrast: #ffffff;
+  --gadget-focus: #b45309;
+  --gadget-radius: 0.75rem;
+}
+
+/* Fuentes locales (por ejemplo OpenDyslexic en ./fuentes/) */
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("./fuentes/OpenDyslexic-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("./fuentes/OpenDyslexic-Bold.otf") format("opentype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Botón flotante (>= 44x44 px) */
+.a11y-fab {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  min-width: 44px;
+  min-height: 44px;
+  border: 2px solid var(--gadget-border);
+  border-radius: 50%;
+  background: var(--gadget-accent);
+  color: var(--gadget-accent-contrast);
+  font-size: 1.25rem;
+  cursor: pointer;
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.25);
+}
+
+.a11y-fab[data-has-active="true"]::after {
+  content: "";
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: #facc15;
+  border: 2px solid var(--gadget-border);
+}
+
+/* Panel lateral en escritorio / hoja inferior en móvil */
+.a11y-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10000;
+  width: min(22.5rem, 100vw);
+  max-height: 100vh;
+  overflow-y: auto;
+  padding: 1.25rem;
+  background: var(--gadget-bg);
+  color: var(--gadget-text);
+  border-left: 2px solid var(--gadget-border);
+  box-shadow: -0.25rem 0 1.25rem rgba(0, 0, 0, 0.2);
+}
+
+.a11y-panel[hidden] {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .a11y-panel {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-height: 75vh;
+    border-left: none;
+    border-top: 2px solid var(--gadget-border);
+    border-radius: var(--gadget-radius) var(--gadget-radius) 0 0;
+  }
+}
+
+.a11y-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.a11y-title {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.a11y-group {
+  margin: 0 0 1rem;
+  padding: 0.75rem;
+  background: var(--gadget-surface);
+  border: 1px solid var(--gadget-border);
+  border-radius: 0.5rem;
+}
+
+.a11y-group legend {
+  padding: 0 0.35rem;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.a11y-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.a11y-btn {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--gadget-border);
+  border-radius: 0.5rem;
+  background: var(--gadget-bg);
+  color: var(--gadget-text);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.a11y-btn[aria-pressed="true"] {
+  background: var(--gadget-accent);
+  color: var(--gadget-accent-contrast);
+  font-weight: 700;
+}
+
+.a11y-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.a11y-reset {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.6rem 1rem;
+  border: 2px solid var(--gadget-border);
+  border-radius: 0.5rem;
+  background: #fee2e2;
+  color: #7f1d1d;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Foco visible en todo el gadget y opciones */
+.a11y-fab:focus-visible,
+.a11y-btn:focus-visible,
+.a11y-reset:focus-visible {
+  outline: 3px solid var(--gadget-focus);
+  outline-offset: 2px;
+}
+
+/* Escalado de texto vía html font-size (funciona si la web usa rem) */
+html[data-a11y-texto="1"] { font-size: 112.5%; }
+html[data-a11y-texto="2"] { font-size: 125%; }
+html[data-a11y-texto="3"] { font-size: 150%; }
+
+/* Tipografía sobre el contenedor de contenido */
+html[data-a11y-fuente="lexend"] [data-a11y-target] {
+  font-family: "Lexend", system-ui, sans-serif;
+}
+
+html[data-a11y-fuente="atkinson"] [data-a11y-target] {
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+}
+
+html[data-a11y-fuente="opendyslexic"] [data-a11y-target] {
+  font-family: "OpenDyslexic", system-ui, sans-serif;
+}
+
+/* Filtros de color en el contenedor de contenido  */
+html[data-a11y-color="contraste"] [data-a11y-target] {
+  filter: contrast(1.45);
+}
+
+html[data-a11y-color="gris"] [data-a11y-target] {
+  filter: grayscale(1);
+}
+
+html[data-a11y-color="oscuro"] [data-a11y-target] {
+  filter: invert(0.9) hue-rotate(180deg);
+}
+
+/* Ayudas extra */
+html[data-a11y-enlaces="true"] [data-a11y-target] a {
+  text-decoration: underline;
+  text-decoration-thickness: 0.18em;
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+html[data-a11y-foco="true"] :focus-visible {
+  outline: 4px solid #d97706 !important;
+  outline-offset: 3px !important;
+}
+
+html[data-a11y-espaciado="true"] [data-a11y-target] {
+  line-height: 1.75;
+  letter-spacing: 0.06em;
+  word-spacing: 0.12em;
+}
+
+html[data-a11y-animaciones="false"] *,
+html[data-a11y-animaciones="false"] *::before,
+html[data-a11y-animaciones="false"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a11y-fab,
+  .a11y-panel,
+  .a11y-btn {
+    transition: none !important;
+    animation: none !important;
+  }
+}
